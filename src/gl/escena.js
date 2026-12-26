@@ -32,6 +32,15 @@ let cv, ctx, vw, vh, dpr, grano, espera;
 
 async function bajar(j, i) {
   if (j.archivos[i]) return;
+  // el primer cuadro ya se pidió desde index.html; si ese pedido falló, se intenta de nuevo
+  const previo = window.primerCuadro;
+  if (i === 0 && previo?.vertical === j.vertical) {
+    const b = await previo.pedido;
+    if (b?.type.startsWith('image/')) {
+      j.archivos[0] = b;
+      return;
+    }
+  }
   const r = await fetch(`${j.ruta}f_${String(i * j.paso + 1).padStart(4, '0')}.webp`);
   if (!r.ok || !r.headers.get('content-type')?.startsWith('image/')) throw new Error(`Falta el cuadro ${i * j.paso + 1}`);
   j.archivos[i] = await r.blob();
@@ -68,12 +77,18 @@ async function bajarLista(j, lista, alAvanzar) {
   await Promise.all(Array.from({ length: 8 }, obrero));
 }
 
-/** Primero el comienzo y una pasada gruesa; el resto se completa con la página ya abierta. */
-async function cargar(j, avance) {
+/** Se resuelve con el primer movimiento de la persona (deslizar, tocar, mover el mouse o usar el teclado). */
+const primerGesto = new Promise((listo) => {
+  for (const e of ['scroll', 'wheel', 'touchstart', 'pointermove', 'keydown']) addEventListener(e, listo, { once: true, passive: true });
+});
+
+/** Con la página ya abierta: el comienzo y una pasada gruesa. El resto baja recién cuando la persona se mueve,
+    para no gastar los datos de quien entra y se va. */
+async function completar(j) {
   const todos = Array.from({ length: j.cantidad }, (_, i) => i);
   const primeros = todos.filter((i) => i < 16 || i % 8 === 0);
-  await bajarLista(j, primeros, avance);
-  bajarLista(j, todos.filter((i) => !primeros.includes(i)).sort((a, b) => (a % 4) - (b % 4) || a - b));
+  await bajarLista(j, primeros);
+  primerGesto.then(() => bajarLista(j, todos.filter((i) => !primeros.includes(i)).sort((a, b) => (a % 4) - (b % 4) || a - b)));
 }
 
 /** Si la ventana pasa de vertical a apaisada (o al revés), se cambia al juego que corresponde. */
@@ -87,7 +102,7 @@ function revisarJuego() {
     if (b !== mostrado?.b) b.close();
     viejo.listos.delete(k);
   }
-  cargar(juego);
+  completar(juego);
 }
 
 export async function preparar(canvas, avance) {
@@ -113,7 +128,12 @@ export async function preparar(canvas, avance) {
     espera = setTimeout(revisarJuego, 700);
   });
 
-  await cargar(juego, avance);
+  // la página abre apenas está el primer cuadro (index.html lo pide por adelantado)
+  const inicial = juego;
+  await bajarLista(inicial, [0], avance);
+  const resto = completar(inicial);
+  if (inicial.archivos[0]) return;
+  await resto; // falló el primero: se espera a tener algún otro
   if (!Object.values(juegos).some((j) => j?.archivos.some(Boolean))) throw new Error('No se pudo cargar la secuencia');
 }
 

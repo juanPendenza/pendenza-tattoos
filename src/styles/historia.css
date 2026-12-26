@@ -9,7 +9,7 @@ h1 i,.titulo i{color:var(--violeta);padding-right:.08em}
 .hero h1 .linea>span{transition:translate 1.6s var(--suavidad) .4s}
 .hero h1 .linea+.linea>span{transition-delay:.55s}
 .cargando .hero h1 .linea>span{translate:0 115%}
-.hero__sobre,.hero__pie{transition:opacity 1.4s 1s}.cargando :is(.hero__sobre,.hero__pie,.nav){opacity:0}
+.hero__sobre,.hero__pie{transition:opacity .3s}.cargando :is(.hero__sobre,.hero__pie,.nav){opacity:0}
 .hero__pie{display:flex;justify-content:flex-end;color:rgb(222 222 227 / .8)}
 .bajar{display:flex;align-items:center;gap:16px}
 .bajar i{width:1px;height:56px;background:linear-gradient(var(--violeta),transparent);animation:caer 2.2s var(--suavidad) infinite;transform-origin:top}

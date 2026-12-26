@@ -5,9 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pendenza Tattoos | Estudio de tatuajes</title>
 <meta name="description" content="Pendenza Tattoos. Tatuajes de diseño único, del boceto a la piel.">
+<link rel="canonical" href="https://juanpendenza.github.io/pendenza-tattoos/">
+<!-- vista previa al compartir el enlace (WhatsApp, Instagram, etc.) -->
+<meta property="og:title" content="Pendenza Tattoos | Estudio de tatuajes">
+<meta property="og:description" content="Pendenza Tattoos. Tatuajes de diseño único, del boceto a la piel.">
+<meta property="og:image" content="https://juanpendenza.github.io/pendenza-tattoos/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://juanpendenza.github.io/pendenza-tattoos/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<!-- datos del negocio para Google: si cambian en el pie de página, cambiarlos también acá -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TattooParlor",
+  "name": "Pendenza Tattoos",
+  "description": "Tatuajes de diseño único, del boceto a la piel.",
+  "url": "https://juanpendenza.github.io/pendenza-tattoos/",
+  "image": "https://juanpendenza.github.io/pendenza-tattoos/og.jpg",
+  "telephone": "+5492214191992",
+  "email": "mguada2005@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Av. Montevideo 100",
+    "addressLocality": "Berisso",
+    "addressRegion": "Provincia de Buenos Aires",
+    "addressCountry": "AR"
+  },
+  "sameAs": [
+    "https://www.instagram.com/pendenza.tattoos/"
+  ]
+}
+</script>
 <meta name="theme-color" content="#0a0806">
 <link rel="icon" type="image/svg+xml" href="/icono.svg">
 <link rel="apple-touch-icon" href="/icono-celular.png">
+<!-- pide el primer cuadro de la portada antes que nada; lo usa src/gl/escena.js (mismo límite de 0.8) -->
+<script>
+const v = innerWidth / innerHeight < 0.8;
+window.primerCuadro = { vertical: v, pedido: fetch('./cuadros/' + (v ? 'movil' : 'escritorio') + '/f_0001.webp', { priority: 'high' }).then((r) => r.ok ? r.blob() : null).catch(() => null) };
+</script>
 <link rel="stylesheet" href="/src/styles/site.css">
 <noscript><style>.loader{display:none}</style></noscript>
 </head>

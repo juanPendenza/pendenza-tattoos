@@ -6,9 +6,10 @@ const ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 
 function foto(src, alt) {
   const i = crear('img', 'arte');
+  i.loading = 'lazy'; // antes que src: si no, el navegador ya empezó a bajarla
+  i.decoding = 'async';
   i.src = src;
   i.alt = alt;
-  i.decoding = 'async';
   return i;
 }
 
