@@ -21,7 +21,7 @@
   input,textarea{font-size:21px;padding:2px 0 7px}textarea{height:clamp(50px,13svh,110px)}
   form .btn--lleno{padding:15px 28px}
   form{grid-template-columns:1fr;gap:clamp(8px,5svh - 18px,28px);margin-top:clamp(14px,5svh - 12px,36px)}.nota{grid-column:1}
-  .pie__datos{grid-template-columns:1fr 1fr;gap:32px 20px}.pie__base{flex-direction:column}
+  .pie__datos{grid-template-columns:1fr 1fr;gap:32px 20px}.pie__base{grid-template-columns:1fr}.pie__base>:last-child{text-align:left}.pie__firma{order:1}
   .cap--der .cap__texto{right:auto;left:var(--lado)}
   .cap .cap__maquina{left:auto;right:var(--lado);top:51%;height:158px}
 }

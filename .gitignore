@@ -4,3 +4,6 @@ dist/
 Thumbs.db
 # render de la animacion (pesado, solo local)
 animacion/
+# fotos originales y versiones viejas (solo local)
+originales/
+desktop.ini
