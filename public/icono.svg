@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Logo simplificado: a 16 px el dibujo completo no se distingue -->
+  <rect width="64" height="64" rx="12" fill="#0a0806"/>
+  <g fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M7 50A25 25 0 0 1 20.5 26.5M43.5 26.5A25 25 0 0 1 57 50" stroke-width="3"/>
+    <path d="M32 5V13"/>
+    <path d="M26 25V56H38V25M38 33H46V47"/>
+    <path d="M18 43H42" stroke-width="5"/>
+    <rect x="24" y="14" width="16" height="10" rx="2.5" fill="#fff"/>
+  </g>
+</svg>

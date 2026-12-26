@@ -1,0 +1,9 @@
+:root{
+  /* Colores y fuentes principales */
+  --fondo:#0a0806; --blanco:#dedee3; --violeta:#b95fff; --violeta-claro:#d09aff; --rojo:#a8281d;
+  --suave:rgb(222 222 227 / .66); --tenue:rgb(222 222 227 / .4); --borde:rgb(222 222 227 / .14);
+  --serif:"Cormorant Garamond","Times New Roman",serif; --sans:"Geist Variable",system-ui,sans-serif;
+  --mono:"Geist Mono Variable",ui-monospace,monospace;
+  --barra:92px; /* alto de la barra de arriba */
+  --lado:clamp(20px,4vw,64px); --suavidad:cubic-bezier(.16,1,.3,1);
+}

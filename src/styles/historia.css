@@ -1,0 +1,28 @@
+main{position:relative;z-index:5}
+.historia{height:1100vh}
+.hero,.cap{position:fixed;inset:0;pointer-events:none}
+.hero{display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--lado) 48px}
+.hero::before{content:"";position:absolute;inset:35% 0 0;z-index:-1;background:linear-gradient(transparent,rgb(6 4 3 / .82))}
+.hero__sobre{color:var(--violeta-claro);font-weight:600}
+.hero h1{display:flex;flex-wrap:wrap;column-gap:.22em;font:300 clamp(60px,13vw,220px)/.95 var(--serif);letter-spacing:-.035em;margin:18px 0 26px}
+h1 i,.titulo i{color:var(--violeta);padding-right:.08em}
+.hero h1 .linea>span{transition:translate 1.6s var(--suavidad) .4s}
+.hero h1 .linea+.linea>span{transition-delay:.55s}
+.cargando .hero h1 .linea>span{translate:0 115%}
+.hero__sobre,.hero__pie{transition:opacity 1.4s 1s}.cargando :is(.hero__sobre,.hero__pie,.nav){opacity:0}
+.hero__pie{display:flex;justify-content:flex-end;color:rgb(222 222 227 / .8)}
+.bajar{display:flex;align-items:center;gap:16px}
+.bajar i{width:1px;height:56px;background:linear-gradient(var(--violeta),transparent);animation:caer 2.2s var(--suavidad) infinite;transform-origin:top}
+@keyframes caer{from{transform:scaleY(0)}}
+.cap{visibility:hidden}
+.cap__texto{position:absolute;bottom:14vh;width:min(420px,calc(100% - 2*var(--lado)))}
+.cap::before{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgb(6 4 3 / .8))}
+.cap--izq .cap__texto{left:var(--lado)}.cap--der .cap__texto{right:var(--lado)}
+.cap--centro .cap__texto{left:50%;translate:-50% 0;width:min(720px,calc(100% - 2*var(--lado)));text-align:center}
+.cap--centro .cap__texto p:last-child{max-width:400px;margin-inline:auto}
+.cap__texto .mono{color:var(--violeta-claro);font-weight:600;text-shadow:0 0 10px #000,0 0 4px #000}
+.cap h2{font:300 clamp(46px,6.6vw,104px)/.95 var(--serif);letter-spacing:-.025em;margin:14px 0 20px}
+.cap__texto p:last-child{color:rgb(222 222 227 / .8);line-height:1.7}
+.cap__maquina{position:absolute;top:18%;height:clamp(230px,48vh,520px);width:auto;aspect-ratio:73/127;color:var(--blanco);opacity:.15;filter:blur(.8px);--trazo:.8;--relleno:.3}
+.cap--izq .cap__maquina{left:20%}.cap--k-der .cap__maquina{left:auto;right:calc(var(--lado) + 4vw)}
+.cap--der .cap__maquina{left:16%}

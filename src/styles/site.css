@@ -1,0 +1,22 @@
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+@import '@fontsource/cormorant-garamond/latin-300.css';
+@import '@fontsource/cormorant-garamond/latin-400.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-300-italic.css';
+@import '@fontsource/cormorant-garamond/latin-400-italic.css';
+
+@import './tokens.css';
+@import './base.css';
+@import './carga.css';
+@import './escena.css';
+@import './cursor.css';
+@import './barra.css';
+@import './hud.css';
+@import './historia.css';
+@import './disciplinas.css';
+@import './galeria.css';
+@import './contacto.css';
+@import './pie.css';
+@import './apariciones.css';
+@import './adaptable.css';

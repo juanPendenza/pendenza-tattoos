@@ -1,0 +1,29 @@
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--lado);transition:opacity .8s}
+.nav::before{content:"";position:absolute;inset:0 0 -30px;z-index:-1;background:linear-gradient(rgb(6 4 3 / .85),transparent);transition:opacity .4s;pointer-events:none}
+/* al hacer scroll, lo que pasa por detrás se ve borroso; la máscara desvanece el borde de abajo para que no haya línea */
+.nav::after{content:"";position:absolute;inset:0 0 -36px;z-index:-1;-webkit-backdrop-filter:blur(5px) brightness(.55) saturate(1.25);backdrop-filter:blur(5px) brightness(.55) saturate(1.25);-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent);opacity:0;transition:opacity .4s;pointer-events:none}
+.nav.firme::after{opacity:1}.nav.firme::before{opacity:0}
+.marca{display:flex;align-items:center;gap:14px;color:var(--blanco)}
+.marca__icono{height:54px;width:auto;aspect-ratio:154/127;margin:-6px 0}.marca__nombre{width:150px;aspect-ratio:292/51}
+.nav__links{display:flex;gap:clamp(20px,2.8vw,36px)}
+.nav__links a{position:relative;font-size:14px;color:var(--suave);padding:8px 0;transition:color .3s}
+.nav__links a::after{content:"";position:absolute;left:0;right:.18em;bottom:4px;height:2px;background:var(--violeta);scale:0 1;transform-origin:left;transition:scale .45s var(--suavidad)}
+.nav__links a:is(:hover,:focus-visible){color:#fff}.nav__links a:is(:hover,:focus-visible)::after{scale:1 1}
+.nav__acciones{display:flex;align-items:center;gap:10px}
+.nav .btn{white-space:nowrap}
+/* botón de tres rayitas y menú: solo se ven en pantallas chicas (adaptable.css) */
+.hamburguesa{display:none;position:relative;width:44px;height:44px;margin-right:-10px;border:0;background:none;color:var(--blanco);cursor:pointer}
+.hamburguesa i{position:absolute;left:10px;right:10px;top:21px;height:2px;border-radius:2px;background:currentColor;transition:translate .4s var(--suavidad),rotate .4s var(--suavidad),opacity .2s}
+.hamburguesa i:first-child{translate:0 -7px}.hamburguesa i:last-child{translate:0 7px}
+.hamburguesa[aria-expanded=true] i{opacity:0}
+.hamburguesa[aria-expanded=true] i:first-child{opacity:1;translate:0 0;rotate:45deg}
+.hamburguesa[aria-expanded=true] i:last-child{opacity:1;translate:0 0;rotate:-45deg}
+.menu{display:none;position:fixed;inset:0;z-index:19;flex-direction:column;justify-content:safe center;gap:6px;padding:92px var(--lado) 40px;overflow-y:auto;background:rgb(10 8 6 / .985);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.menu a{padding:10px 0;font:300 clamp(28px,min(12vw,8vh),60px)/1.1 var(--serif);letter-spacing:-.02em;border-bottom:1px solid var(--borde);translate:0 24px;transition:translate .6s var(--suavidad),color .3s}
+.menu a:is(:hover,:active,:focus-visible){color:var(--violeta)}
+.menu.abierto{opacity:1;visibility:visible}.menu.abierto a{translate:0 0}
+body.con-menu{overflow:hidden}
+.btn{display:inline-block;padding:14px 26px;border:1px solid rgb(222 222 227 / .3);border-radius:99px;color:var(--blanco);background:none;cursor:pointer;transition:background .4s,color .4s,border-color .4s}
+.btn:hover{background:var(--violeta);border-color:var(--violeta);color:var(--fondo)}
+.btn--lleno{background:var(--violeta);border-color:var(--violeta);color:var(--fondo);padding:20px 34px}
+.btn--lleno:hover{background:var(--blanco);border-color:var(--blanco)}

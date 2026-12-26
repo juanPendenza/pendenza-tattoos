@@ -1,0 +1,8 @@
+.cursor{display:none}
+@media (hover:hover) and (pointer:fine){
+  .cursor{display:block;position:fixed;inset:0 auto auto 0;z-index:90;pointer-events:none;opacity:0}
+  .cursor i,.cursor b{position:absolute;border-radius:50%;translate:-50% -50%}
+  .cursor i{width:5px;height:5px;background:var(--blanco)}
+  .cursor b{width:38px;height:38px;border:1px solid rgb(222 222 227 / .6);transition:width .4s var(--suavidad),height .4s var(--suavidad),background .4s}
+  .cursor.grande b{width:64px;height:64px;background:rgb(222 222 227 / .09)}
+}

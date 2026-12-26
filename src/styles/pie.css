@@ -1,0 +1,7 @@
+footer{padding:0 var(--lado) 32px}
+.pie__logo{display:block;width:clamp(280px,42vw,620px);margin:0 auto 56px;color:var(--blanco);opacity:.42;pointer-events:none}
+.pie__datos{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;padding:48px 0;border-top:1px solid var(--borde);color:var(--suave)}
+.pie__datos .mono{color:var(--violeta-claro);font-weight:600;margin-bottom:12px}
+.pie__datos p:not(.mono){font-size:14px}
+.pie__enlaces a{transition:color .3s}.pie__enlaces a:is(:hover,:focus-visible){color:var(--violeta)}
+.pie__base{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--borde);padding-top:24px;color:var(--suave)}

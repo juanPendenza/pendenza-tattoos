@@ -1,0 +1,9 @@
+.hud{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:0}
+.riel{position:absolute;left:var(--lado);top:21%;display:grid;gap:clamp(10px,2.6vh,26px)}
+.riel li{display:flex;align-items:center;gap:14px;color:var(--tenue);transition:color .5s}
+.riel li::before{content:"";width:14px;height:1px;background:currentColor;transition:width .5s var(--suavidad),background .5s}
+.riel em{font:italic 400 17px/1 var(--serif);letter-spacing:0;text-transform:none;opacity:0;translate:-8px 0;transition:.5s var(--suavidad)}
+.riel .activo{color:var(--blanco)}.riel .activo::before{width:34px;background:var(--violeta)}.riel .activo em{opacity:1;translate:0}
+.tiempo{position:absolute;right:var(--lado);bottom:calc(3vh - 9px);display:flex;gap:20px;align-items:center;color:var(--suave)}
+.tiempo i{width:7px;height:7px;border-radius:50%;background:#d3301f;animation:rec 1.2s steps(2) infinite}
+@keyframes rec{50%{opacity:.1}}

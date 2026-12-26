@@ -1,0 +1,7 @@
+.loader{position:fixed;inset:0;z-index:100;background:var(--fondo);display:grid;place-content:center;width:100%;grid-template-columns:min(350px,80vw);transition:opacity .9s,visibility .9s}
+.loader__logo{display:block;width:min(270px,64vw);margin:0 auto 32px;color:var(--blanco);animation:latir 2s ease-in-out infinite alternate}
+.loader__fila{display:flex;justify-content:space-between;color:var(--suave)}
+.loader__barra{height:1px;background:var(--borde);margin-top:12px}
+.loader__barra i{display:block;height:100%;background:var(--violeta);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+body:not(.cargando) .loader{opacity:0;visibility:hidden}
+@keyframes latir{from{opacity:.45}}

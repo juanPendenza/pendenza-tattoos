@@ -1,0 +1,11 @@
+.galeria__fija{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:5vh;padding-top:var(--barra)}
+.galeria header{display:flex;justify-content:space-between;align-items:flex-end;padding:0 var(--lado)}
+.galeria__cuenta{color:var(--suave)}.galeria__cuenta b{color:var(--blanco);font-weight:500}
+.galeria__pista{display:flex;gap:4vw;padding:0 var(--lado);width:max-content;will-change:transform}
+/* todas las fotos tienen el mismo alto; el ancho depende de si son verticales o apaisadas */
+.obra{--alto:min(28.75vw,52.5vh,88svh - 290px);width:calc(var(--alto)*.8);flex:none}.obra--ancha{width:calc(var(--alto)*1.6)}.obra:nth-child(even){margin-top:7vh}
+.obra__marco{aspect-ratio:4/5;overflow:hidden;background:#14100c}
+.obra--ancha .obra__marco{aspect-ratio:16/10}
+.obra__marco>*{display:block;width:100%;height:100%;transition:scale 1.2s var(--suavidad)}.obra:hover .obra__marco>*{scale:1.04}
+.obra figcaption{display:flex;align-items:baseline;gap:18px;padding-top:16px;font:400 25px/1.3 var(--serif)}
+.obra figcaption .mono{color:var(--violeta-claro);font-weight:600}
